@@ -4,7 +4,7 @@ import datetime, os
 from flask import Flask
 import threading
 
-TOKEN = "9095559212:AAEututzZByEHz6RKB91BB62YZ9uLT_ftrc"
+TOKEN = os.environ.get("9095559212",AAEututzZByEHz6RKB91BB62YZ9uLT_ftrc")
 CHANNEL_ID = "@JordanFx_551"
 BOT_USERNAME = "@JordanFx_551bot"
 OWNER_USERNAME = "@JordanFx_551"
@@ -58,74 +58,27 @@ async def handle_msg(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await update.message.reply_text("Ok thanks, I am waiting for you")
 
-# 1 - 7 AM Pakistan - Ready Message
 async def msg_7am(context: ContextTypes.DEFAULT_TYPE):
-    msg = (
-        "⏰ Guys, ready? New signals coming soon 🚀\n\n"
-        "Good morning, my all members ☀️\n"
-        "Wake up, be ready, today signals are coming 🔥\n\n"
-        "Keep your account ready 📱\n\n"
-        f"📩 Contact: {BOT_USERNAME}"
-    )
+    msg = "⏰ Guys, ready? New signals coming soon 🚀\n\nGood morning, my all members ☀️\nWake up, be ready, today signals are coming 🔥\n\nKeep your account ready 📱\n\n📩 Contact: " + BOT_USERNAME
     await context.bot.send_message(chat_id=CHANNEL_ID, text=msg)
 
-# 2 - 10 AM Pakistan - Account Management
 async def msg_10am(context: ContextTypes.DEFAULT_TYPE):
-    msg = (
-        "✨ Account management service ✨\n\n"
-        "Your account, our responsibility 💚\n\n"
-        "Are you tired of loss? 😔\n"
-        "Don't worry - we will recover it, InshaAllah. 🤲\n\n"
-        "💰 Minimum deposit:\n"
-        "▪️ 300$ | 500$ | 1000$ 📈\n"
-        "▪️ 2000$ | 3000$ | 5000$ 💎\n"
-        "▪️ 10000$ 👑\n\n"
-        "✅ Daily safe trading 🛡️\n"
-        "✅ 50 / 50 profit share 🤝\n"
-        "✅ Full account safety 🔒\n\n"
-        f"📩 Contact now: {BOT_USERNAME}\n"
-        f"👤 Owner: {OWNER_USERNAME}"
-    )
+    msg = "✨ Account management service ✨\n\nYour account, our responsibility 💚\n\nAre you tired of loss? 😔\nDon't worry - we will recover it, InshaAllah. 🤲\n\n💰 Minimum deposit:\n▪️ 300$ | 500$ | 1000$ 📈\n▪️ 2000$ | 3000$ | 5000$ 💎\n▪️ 10000$ 👑\n\n✅ Daily safe trading 🛡️\n✅ 50 / 50 profit share 🤝\n✅ Full account safety 🔒\n\n📩 Contact now: " + BOT_USERNAME + "\n👤 Owner: " + OWNER_USERNAME
     await context.bot.send_message(chat_id=CHANNEL_ID, text=msg)
 
-# 3 - 1 PM Pakistan - Members Silent
 async def msg_1pm(context: ContextTypes.DEFAULT_TYPE):
-    msg = (
-        "💚 My all members, why are you silent? 💚\n\n"
-        "Come, I will give you full help 🤝\n"
-        "You are not alone, I am with you. 🫂\n\n"
-        "Your loss is my loss 😔\n"
-        "Your profit is my happiness 😊\n\n"
-        "🍀 Today 7 lucky clients 🍀\n"
-        "Today 7 lucky clients will get special help 🎁\n"
-        "Account recovery + vip signals free 🔥\n\n"
-        "Message fast, only 7 seats are left ⏰\n\n"
-        f"📩 Contact: {BOT_USERNAME}\n"
-        f"👤 Owner: {OWNER_USERNAME}"
-    )
+    msg = "💚 My all members, why are you silent? 💚\n\nCome, I will give you full help 🤝\nYou are not alone, I am with you. 🫂\n\nYour loss is my loss 😔\nYour profit is my happiness 😊\n\n🍀 Today 7 lucky clients 🍀\nToday 7 lucky clients will get special help 🎁\nAccount recovery + vip signals free 🔥\n\nMessage fast, only 7 seats are left ⏰\n\n📩 Contact: " + BOT_USERNAME + "\n👤 Owner: " + OWNER_USERNAME
     await context.bot.send_message(chat_id=CHANNEL_ID, text=msg)
 
-# 4 - 4 PM Pakistan - News
 async def msg_4pm(context: ContextTypes.DEFAULT_TYPE):
-    msg = (
-        "📰 Big news is coming soon 📰\n\n"
-        "Good news is coming very fast ⏰\n"
-        "Market will move very fast today 📈\n"
-        "Stay ready, stay alert 👀\n\n"
-        "Don't trade without proper signal ⚠️\n"
-        "Big move is coming, be prepared 🔥\n\n"
-        "Join vip for live news + signals 💎\n"
-        "Message fast for vip access 🚀\n\n"
-        f"📩 Contact: {BOT_USERNAME}\n"
-        f"👤 Owner: {OWNER_USERNAME}"
-    )
+    msg = "📰 Big news is coming soon 📰\n\nGood news is coming very fast ⏰\nMarket will move very fast today 📈\nStay ready, stay alert 👀\n\nDon't trade without proper signal ⚠️\nBig move is coming, be prepared 🔥\n\nJoin vip for live news + signals 💎\nMessage fast for vip access 🚀\n\n📩 Contact: " + BOT_USERNAME + "\n👤 Owner: " + OWNER_USERNAME
     await context.bot.send_message(chat_id=CHANNEL_ID, text=msg)
 
 async def post_init(app):
-    app.job_queue.run_daily(msg_7am, time=datetime.time(hour=2, minute=0))   # 7 AM Pakistan
-    app.job_queue.run_daily(msg_10am, time=datetime.time(hour=5, minute=0))  # 10 AM Pakistan
-    app.job_queue.run_daily(msg_1pm, time=datetime.time(hour=8, minute=0))   # 1 PM Pakistan
-    app.job_queue.run_daily(msg_4pm, time=datetime.time(hour=11, minute=0))  # 4 PM Pakistan
+    app.job_queue.run_daily(msg_7am, time=datetime.time(hour=2, minute=0))
+    app.job_queue.run_daily(msg_10am, time=datetime.time(hour=5, minute=0))
+    app.job_queue.run_daily(msg_1pm, time=datetime.time(hour=8, minute=0))
+    app.job_queue.run_daily(msg_4pm, time=datetime.time(hour=11, minute=0))
 
 if __name__ == "__main__":
     threading.Thread(target=run_flask, daemon=True).start()
