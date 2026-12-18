@@ -118,4 +118,4 @@ async def handle_msg(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(get_text(user_id, "other"), reply_markup=main_keyboard(user_id))
 async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("Screenshot Received. Please Also Send This Screenshot To My Owner: @JordanFx_551")
-    await con
+    await context.bot.send_message(
