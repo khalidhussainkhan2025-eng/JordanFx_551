@@ -4,7 +4,7 @@ import datetime
 from flask import Flask
 import threading
 import os
-TOKEN = ""
+TOKEN = "9095559212:AAGLvkHNaI1r5P48I7EyidtVN8edN06X_jQ"
 CHANNEL_ID = -1004456873702
 BOT_USERNAME = "@JordanFx_551bot"
 OWNER_USERNAME = "@JordanFx_551"
