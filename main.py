@@ -1,12 +1,9 @@
-import os
-os.environ["https_proxy"] = "http://proxy.server:3128"
-os.environ["http_proxy"] = "http://proxy.server:3128"
-
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, MessageHandler, filters, ContextTypes
 import datetime
 from flask import Flask
 import threading
+import os
 
 TOKEN = "9095559212:AAGLvkHNaI1r5P48I7EyidtVN8edN06X_jQ"
 CHANNEL_ID = "@JordanFx_551"
