@@ -6,7 +6,6 @@ import threading
 import os
 TOKEN = "9095559212:AAGLvkHNaI1r5P48I7EyidtVN8edN06X_jQ"
 CHANNEL_ID = -1004456873702
-BOT_USERNAME = "@JordanFx_551bot"
 OWNER_USERNAME = "@JordanFx_551"
 OWNER_ID = 8635272928
 app_flask = Flask(__name__)
@@ -41,6 +40,7 @@ def main_keyboard(user_id):
     return InlineKeyboardMarkup([[InlineKeyboardButton(get_text(user_id, "acc_btn"), callback_data='acc')], [InlineKeyboardButton(get_text(user_id, "vip_btn"), callback_data='vip')]])
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user = update.message.from_user
+    user_state[user.id] = "none"
     try:
         if user.id != OWNER_ID:
             await context.bot.send_message(chat_id=OWNER_ID, text=f"NEW USER CAME Name: {user.first_name} Username: @{user.username} ID: {user.id}")
@@ -81,19 +81,19 @@ async def handle_msg(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text or ""
     low = text.lower().strip()
     state = user_state.get(user_id, "none")
-    if "trust" in low or "bharosa" in low or "believe" in low or "how can i" in low or "kaise" in low or "scam" in low or "fake" in low or "fraud" in low or "cheat" in low or "why should" in low:
+    if low in ["/start", "start", "hi", "hello", "hey", "salam", "hii"]:
+        user_state[user_id] = "none"
+        await update.message.reply_text(get_text(user_id, "welcome"), reply_markup=main_keyboard(user_id))
+        return
+    if "trust" in low or "bharosa" in low or "believe" in low or "how can i" in low or "kaise" in low or "scam" in low or "fake" in low or "fraud" in low or "cheat" in low or "why should" in low or "proof" in low:
         user_state[user_id] = "waiting_trust_ok"
         await update.message.reply_text(get_text(user_id, "trust"))
         return
     if state == "waiting_trust_ok":
-        if "ok" in low or "yes" in low or "theek" in low or "thik" in low or "good" in low or "i trust" in low or "i will" in low or "send" in low:
-            user_state[user_id] = "none"
-            await update.message.reply_text(get_text(user_id, "trust_ok"))
-            return
-        else:
-            await update.message.reply_text(get_text(user_id, "trust"))
-            return
-    if "going to owner" in low or "owner ke paas" in low or "ja raha" in low or low == "owner":
+        user_state[user_id] = "none"
+        await update.message.reply_text(get_text(user_id, "trust_ok"))
+        return
+    if "going to owner" in low or "owner" in low:
         user_state[user_id] = "none"
         await update.message.reply_text(get_text(user_id, "go_owner"))
         return
@@ -106,10 +106,10 @@ async def handle_msg(update: Update, context: ContextTypes.DEFAULT_TYPE):
         user_state[user_id] = "waiting_ok"
         return
     if state == "waiting_ok":
-        if "ok" in low or "yes" in low or "okay" in low:
-            await update.message.reply_text(get_text(user_id, "broker_ask"))
-            user_state[user_id] = "waiting_broker"
-        else:
-            await update.message.reply_text(get_text(user_id, "profit"))
+        await update.message.reply_text(get_text(user_id, "broker_ask"))
+        user_state[user_id] = "waiting_broker"
         return
-    if s
+    if state == "waiting_broker":
+        try:
+            await context.bot.send_message(chat_id=OWNER_ID, text=f"Broker Told User: @{update.message.from_user.username} Broker: {text}")
+        excep
