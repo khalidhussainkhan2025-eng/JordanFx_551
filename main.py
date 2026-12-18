@@ -42,7 +42,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user = update.message.from_user
     user_state[user.id] = "none"
     if user.id != OWNER_ID:
-        await context.bot.send_message(chat_id=OWNER_ID, text=f"NEW USER CAME Name: {user.first_name} Username: @{user.username} ID: {user.id}")
+        msg1 = "NEW USER CAME "
+        msg1 += str(user.first_name) + " @" + str(user.username) + " " + str(user.id)
+        await context.bot.send_message(chat_id=OWNER_ID, text=msg1)
     keyboard = [[InlineKeyboardButton("English", callback_data='lang_en'), InlineKeyboardButton("Arabic", callback_data='lang_ar')], [InlineKeyboardButton("Persian", callback_data='lang_fa'), InlineKeyboardButton("Spanish", callback_data='lang_es')], [InlineKeyboardButton("Vietnamese", callback_data='lang_vi'), InlineKeyboardButton("Indonesian", callback_data='lang_id')], [InlineKeyboardButton("Bengali", callback_data='lang_bn'), InlineKeyboardButton("French", callback_data='lang_fr')], [InlineKeyboardButton("Japanese", callback_data='lang_ja'), InlineKeyboardButton("Russian", callback_data='lang_ru')], [InlineKeyboardButton("Turkish", callback_data='lang_tr'), InlineKeyboardButton("Hungarian", callback_data='lang_hu')]]
     await update.message.reply_text("Welcome To Green Pips Trading View Select Your Language", reply_markup=InlineKeyboardMarkup(keyboard))
 async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -54,7 +56,8 @@ async def button(update: Update, context: ContextTypes.DEFAULT_TYPE):
         lang = data.replace("lang_", "")
         user_lang[user_id] = lang
         user_state[user_id] = "none"
-        await context.bot.send_message(chat_id=OWNER_ID, text=f"User Selected Language: {lang} User: @{q.from_user.username}")
+        msg2 = "User Selected Language: " + lang + " @" + str(q.from_user.username)
+        await context.bot.send_message(chat_id=OWNER_ID, text=msg2)
         await q.message.reply_text(get_text(user_id, "welcome"), reply_markup=main_keyboard(user_id))
         return
     if data == "acc":
@@ -92,7 +95,8 @@ async def handle_msg(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(get_text(user_id, "go_owner"))
         return
     if state == "waiting_equity":
-        await context.bot.send_message(chat_id=OWNER_ID, text=f"Equity Told User: @{update.message.from_user.username} Equity: {text}")
+        m = "Equity: " + text + " @" + str(update.message.from_user.username)
+        await context.bot.send_message(chat_id=OWNER_ID, text=m)
         await update.message.reply_text(get_text(user_id, "profit"))
         user_state[user_id] = "waiting_ok"
         return
@@ -101,12 +105,14 @@ async def handle_msg(update: Update, context: ContextTypes.DEFAULT_TYPE):
         user_state[user_id] = "waiting_broker"
         return
     if state == "waiting_broker":
-        await context.bot.send_message(chat_id=OWNER_ID, text=f"Broker Told User: @{update.message.from_user.username} Broker: {text}")
+        m2 = "Broker: " + text + " @" + str(update.message.from_user.username)
+        await context.bot.send_message(chat_id=OWNER_ID, text=m2)
         await update.message.reply_text(get_text(user_id, "details"))
         user_state[user_id] = "waiting_details"
         return
     if state == "waiting_details":
-        await context.bot.send_message(chat_id=OWNER_ID, text=f"Details Sent User: @{update.message.from_user.username} Details: {text}")
+        m3 = "Details: " + text + " @" + str(update.message.from_user.username)
+        await context.bot.send_message(chat_id=OWNER_ID, text=m3)
         await update.message.reply_text(get_text(user_id, "details_owner"))
         user_state[user_id] = "none"
         return
@@ -117,5 +123,4 @@ async def handle_msg(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await update.message.reply_text(get_text(user_id, "other"), reply_markup=main_keyboard(user_id))
 async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("Screenshot Received. Please Also Send This Screenshot To My Owner: @JordanFx_551")
-    await context.bot.send_message(
+    await update.message.reply_text("Screenshot Received. Please 
