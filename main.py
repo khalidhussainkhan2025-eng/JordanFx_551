@@ -5,7 +5,8 @@ from flask import Flask
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes, MessageHandler, filters
 
-BOT_TOKEN = os.environ.get("9095559212","AAFDKCrxkWL18MWoubEYsl88BCZoWSsBMwU")
+# ٹوکن یہاں نہیں لکھنا، یہ Render سے آئے گا
+BOT_TOKEN = os.environ.get("9095559212:AAFjpLT7rU5Cw6Yd6AJp21jqH7VHJBaob_w")
 OWNER_ID = 8635272928
 OWNER_USERNAME = "rounder.com"
 CHANNEL_ID = -1004456873702
@@ -100,22 +101,16 @@ async def on_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await update.message.reply_text(txt(lang,"general"))
 
-# ---- Channel Auto Messages ----
-# Saturday 7:00 AM - Good Morning Happy Weekends To My All Friends
-# Sunday 3:00 PM - Happy Sunday To My All Friends + Tonight Market Open
 sent_dates = set()
 
 async def channel_scheduler(bot):
     while True:
         try:
             now = datetime.datetime.now()
-            weekday = now.weekday()  # Monday=0, Saturday=5, Sunday=6
-            today_key = now.strftime("%Y-%m-%d-%H-%M")
-            # Saturday 7:00 AM
+            weekday = now.weekday()
             if weekday == 5 and now.hour == 7 and now.minute == 0 and f"sat-{now.date()}" not in sent_dates:
                 sent_dates.add(f"sat-{now.date()}")
                 await bot.send_message(chat_id=CHANNEL_ID, text="Good Morning Happy Weekends To My All Friends")
-            # Sunday 3:00 PM
             if weekday == 6 and now.hour == 15 and now.minute == 0 and f"sun-{now.date()}" not in sent_dates:
                 sent_dates.add(f"sun-{now.date()}")
                 await bot.send_message(chat_id=CHANNEL_ID, text="Happy Sunday To My All Friends\n\nToday Tonight Market Will Be Open Running\nLast Please Contacts\n@JordanFx_551")
