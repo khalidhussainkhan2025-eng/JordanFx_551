@@ -4,7 +4,7 @@ from telegram import Update,InlineKeyboardButton,InlineKeyboardMarkup
 from telegram.ext import Application,CommandHandler,CallbackQueryHandler,ContextTypes,MessageHandler,filters
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 import pytz
-BOT_TOKEN="APNI_PURI_CHABI_YAHAN_LIKHO"
+BOT_TOKEN="9095559212:AAFjpLT7rU5Cw6Yd6AJp21jqH7VHJBaob_w"
 OWNER_ID=8635272928
 CHANNEL_ID=-1001234567890
 VERSION="V12-FINAL"
