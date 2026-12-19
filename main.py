@@ -260,4 +260,4 @@ T = {
  "general": "Message Sent To Owner"
 },
 "hu": {
- "welco
+"Welcome! Bot is Live. Join For Learn: @JordanFx_551"
