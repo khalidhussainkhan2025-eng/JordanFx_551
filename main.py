@@ -9,7 +9,6 @@ import pytz
 BOT_TOKEN = "9095559212:AAFjpLT7rU5Cw6Yd6AJp21jqH7VHJBaob_w"
 OWNER_ID = 8635272928
 CHANNEL_ID = -1001234567890
-OWNER_USERNAME = "@JordanFx_551"
 
 app = Flask(__name__)
 @app.route('/')
@@ -73,6 +72,150 @@ T = {
  "vip_done": "ممنون از اعتمادت ❤️\nحالا با مالکم تماس بگیر. اسکرین شات را به مالکم بفرست 📸\nمالک: @JordanFx_551",
  "general": "برای شروع دوباره /start بنویس."
 },
+"es": {
+ "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
+ "choose_service": "Gracias por elegirme Bro 🙏\n¿Qué servicio quieres?",
+ "acc_btn": "Gestión de Cuenta 💼",
+ "vip_btn": "Señales VIP Premium 👑",
+ "acc_welcome": "Welcome Bro ✨\n¿Cuánto es tu Equity Bro? 💰",
+ "broker_q": "Okay Bro 👍\nTu Equity: {v}\nReparto de beneficios 50 / 50 🤝\n\n¿Qué Broker usas Bro? 📊",
+ "details_q": "Okay Bro 👍\nGracias por confiar en mí ❤️\nTu Broker: {v}\n\nEnvíame los datos de tu cuenta 📩\nLogin / Contraseña / Nombre del Servidor",
+ "waiting": "Okay Bro, Te estoy esperando... ⏳",
+ "reminder": "Bro, Elegiste Gestión de Cuenta 💼\n¿Por qué estás en silencio? 🤔\nVen y trabaja con nuestro equipo, gana buen beneficio del mercado, gana dinero con nuestras señales 📈💰",
+ "trust": "Bro, Créeme 🤝 Yo y mi equipo hacemos trabajo profesional y ganamos buen beneficio 💰\nÚnete a nuestro canal y revisa nuestras señales y rendimiento 📈",
+ "acc_done": "Gracias por confiar en mí y en mi equipo ❤️\nAhora puedes hablar con mi Owner.\nOwner: @JordanFx_551",
+ "owner_btn": "Contactar Owner 📞",
+ "vip_welcome": "Bienvenido a VIP 👑✨\nYo y mi equipo damos diariamente 3 a 5 señales 💰\nOro 🥇, BTC ₿, EUR 💶, GBP 💷 24 horas.\n1 Mes - $50\n6 Meses - $110\n1 Año - $170\nDe por vida - $230",
+ "vip_pay": "Okay Bro 👍\nTu Plan: {v}\nGracias ❤️\nAhora habla con mi equipo y mi Owner. Envía la captura a mi Owner 📸",
+ "vip_done": "Gracias por confiar ❤️\nAhora contacta a mi Owner. Envía la captura a mi Owner 📸\nOwner: @JordanFx_551",
+ "general": "Escribe /start para empezar de nuevo."
+},
+"vi": {
+ "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
+ "choose_service": "Cảm ơn Bro đã chọn tôi 🙏\nBạn muốn dịch vụ nào?",
+ "acc_btn": "Quản Lý Tài Khoản 💼",
+ "vip_btn": "Tín Hiệu VIP 👑",
+ "acc_welcome": "Welcome Bro ✨\nVốn tài khoản của bạn là bao nhiêu Bro? 💰",
+ "broker_q": "Okay Bro 👍\nVốn của bạn: {v}\nChia lợi nhuận 50 / 50 🤝\n\nBạn dùng Broker nào Bro? 📊",
+ "details_q": "Okay Bro 👍\nCảm ơn đã tin tưởng tôi ❤️\nBroker của bạn: {v}\n\nGửi cho tôi thông tin tài khoản 📩\nLogin / Mật khẩu / Tên Server",
+ "waiting": "Okay Bro, Tôi đang đợi bạn... ⏳",
+ "reminder": "Bro, Bạn đã chọn Quản Lý Tài Khoản 💼\nSao bạn im lặng vậy? 🤔\nHãy đến làm việc với đội của chúng tôi, kiếm lợi nhuận tốt từ thị trường, kiếm tiền trên tín hiệu của chúng tôi 📈💰",
+ "trust": "Bro, Hãy tin tôi 🤝 Tôi và đội của tôi làm việc chuyên nghiệp và kiếm lợi nhuận tốt 💰\nTham gia kênh của chúng tôi và kiểm tra tín hiệu và hiệu suất của chúng tôi 📈",
+ "acc_done": "Cảm ơn đã tin tưởng tôi và đội của tôi ❤️\nBây giờ bạn có thể nói chuyện với Owner của tôi.\nOwner: @JordanFx_551",
+ "owner_btn": "Liên Hệ Owner 📞",
+ "vip_welcome": "Chào mừng đến VIP 👑✨\nTôi và đội của tôi đưa hàng ngày 3 đến 5 tín hiệu 💰\nVàng 🥇, BTC ₿, EUR 💶, GBP 💷 24 giờ.\n1 Tháng - $50\n6 Tháng - $110\n1 Năm - $170\nTrọn đời - $230",
+ "vip_pay": "Okay Bro 👍\nGói của bạn: {v}\nCảm ơn ❤️\nBây giờ nói chuyện với đội và Owner của tôi. Gửi ảnh chụp cho Owner của tôi 📸",
+ "vip_done": "Cảm ơn đã tin tưởng ❤️\nBây giờ liên hệ Owner của tôi. Gửi ảnh chụp cho Owner của tôi 📸\nOwner: @JordanFx_551",
+ "general": "Gõ /start để bắt đầu lại."
+},
+"id": {
+ "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
+ "choose_service": "Terima kasih sudah memilih saya Bro 🙏\nLayanan apa yang kamu mau?",
+ "acc_btn": "Manajemen Akun 💼",
+ "vip_btn": "Sinyal VIP Premium 👑",
+ "acc_welcome": "Welcome Bro ✨\nBerapa Equity akun kamu Bro? 💰",
+ "broker_q": "Okay Bro 👍\nEquity kamu: {v}\nBagi profit 50 / 50 🤝\n\nBroker apa yang kamu pakai Bro? 📊",
+ "details_q": "Okay Bro 👍\nTerima kasih sudah percaya saya ❤️\nBroker kamu: {v}\n\nKirim detail akun kamu 📩\nLogin / Password / Nama Server",
+ "waiting": "Okay Bro, Saya menunggu kamu... ⏳",
+ "reminder": "Bro, Kamu sudah pilih Manajemen Akun 💼\nKenapa kamu diam? 🤔\nAyo kerja sama tim kami, dapatkan profit bagus dari market, dapatkan uang dari sinyal kami 📈💰",
+ "trust": "Bro, Percaya saya 🤝 Saya dan tim saya kerja profesional dan dapat profit bagus 💰\nGabung channel kami dan cek sinyal dan performa kami 📈",
+ "acc_done": "Terima kasih sudah percaya saya dan tim saya ❤️\nSekarang kamu bisa bicara dengan Owner saya.\nOwner: @JordanFx_551",
+ "owner_btn": "Hubungi Owner 📞",
+ "vip_welcome": "Selamat datang di VIP 👑✨\nSaya dan tim saya kasih 3 sampai 5 sinyal tiap hari 💰\nEmas 🥇, BTC ₿, EUR 💶, GBP 💷 24 jam.\n1 Bulan - $50\n6 Bulan - $110\n1 Tahun - $170\nSeumur hidup - $230",
+ "vip_pay": "Okay Bro 👍\nPlan kamu: {v}\nTerima kasih ❤️\nSekarang bicara dengan tim dan Owner saya. Kirim screenshot ke Owner saya 📸",
+ "vip_done": "Terima kasih sudah percaya ❤️\nSekarang hubungi Owner saya. Kirim screenshot ke Owner saya 📸\nOwner: @JordanFx_551",
+ "general": "Ketik /start untuk mulai lagi."
+},
+"fr": {
+ "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
+ "choose_service": "Merci de m'avoir choisi Bro 🙏\nQuel service tu veux ?",
+ "acc_btn": "Gestion de Compte 💼",
+ "vip_btn": "Signaux VIP Premium 👑",
+ "acc_welcome": "Welcome Bro ✨\nC'est combien ton Equity Bro ? 💰",
+ "broker_q": "Okay Bro 👍\nTon Equity : {v}\nPartage de profit 50 / 50 🤝\n\nTu utilises quel Broker Bro ? 📊",
+ "details_q": "Okay Bro 👍\nMerci de me faire confiance ❤️\nTon Broker : {v}\n\nEnvoie-moi les détails de ton compte 📩\nLogin / Mot de passe / Nom du Serveur",
+ "waiting": "Okay Bro, Je t'attends... ⏳",
+ "reminder": "Bro, Tu as choisi Gestion de Compte 💼\nPourquoi tu es silencieux ? 🤔\nViens travailler avec notre équipe, gagne un bon profit du marché, gagne de l'argent sur nos signaux 📈💰",
+ "trust": "Bro, Crois-moi 🤝 Moi et mon équipe on fait un travail professionnel et on gagne un bon profit 💰\nRejoins notre canal et vérifie nos signaux et nos performances 📈",
+ "acc_done": "Merci de me faire confiance à moi et à mon équipe ❤️\nMaintenant tu peux parler à mon Owner.\nOwner: @JordanFx_551",
+ "owner_btn": "Contacter Owner 📞",
+ "vip_welcome": "Bienvenue en VIP 👑✨\nMoi et mon équipe on donne 3 à 5 signaux par jour 💰\nOr 🥇, BTC ₿, EUR 💶, GBP 💷 24 heures.\n1 Mois - $50\n6 Mois - $110\n1 An - $170\nÀ vie - $230",
+ "vip_pay": "Okay Bro 👍\nTon Plan : {v}\nMerci ❤️\nMaintenant parle à mon équipe et à mon Owner. Envoie la capture à mon Owner 📸",
+ "vip_done": "Merci de ta confiance ❤️\nMaintenant contacte mon Owner. Envoie la capture à mon Owner 📸\nOwner: @JordanFx_551",
+ "general": "Tape /start pour recommencer."
+},
+"ja": {
+ "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
+ "choose_service": "選んでくれてありがとう Bro 🙏\nどのサービスが欲しい？",
+ "acc_btn": "アカウント管理 💼",
+ "vip_btn": "VIPプレミアムシグナル 👑",
+ "acc_welcome": "Welcome Bro ✨\nアカウントのEquityはいくら Bro？ 💰",
+ "broker_q": "Okay Bro 👍\nあなたのEquity: {v}\n利益シェア 50 / 50 🤝\n\nどのBrokerを使っている Bro？ 📊",
+ "details_q": "Okay Bro 👍\n信じてくれてありがとう ❤️\nあなたのBroker: {v}\n\nアカウントの詳細を送って 📩\nログイン / パスワード / サーバー名",
+ "waiting": "Okay Bro, 待ってるよ... ⏳",
+ "reminder": "Bro, アカウント管理を選んだよね 💼\nどうして静かなの？ 🤔\n私たちのチームと一緒に働こう、市場から良い利益を得よう、私たちのシグナルでお金を稼ごう 📈💰",
+ "trust": "Bro, 信じて 🤝 僕とチームはプロの仕事をして良い利益を出している 💰\n私たちのチャンネルに入ってシグナルと実績をチェックして 📈",
+ "acc_done": "僕とチームを信じてくれてありがとう ❤️\n今 Owner と話せるよ。\nOwner: @JordanFx_551",
+ "owner_btn": "Ownerに連絡 📞",
+ "vip_welcome": "VIPへようこそ 👑✨\n僕とチームは毎日 3〜5 シグナルを出している 💰\nゴールド 🥇、BTC ₿、EUR 💶、GBP 💷 24時間。\n1ヶ月 - $50\n6ヶ月 - $110\n1年 - $170\n生涯 - $230",
+ "vip_pay": "Okay Bro 👍\nあなたのプラン: {v}\nありがとう ❤️\n今チームとOwnerと話して。スクリーンショットをOwnerに送って 📸",
+ "vip_done": "信じてくれてありがとう ❤️\n今 Owner に連絡して。スクリーンショットをOwnerに送って 📸\nOwner: @JordanFx_551",
+ "general": "もう一度始めるには /start と入力して。"
+},
+"ru": {
+ "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
+ "choose_service": "Спасибо, что выбрал меня Bro 🙏\nКакую услугу хочешь?",
+ "acc_btn": "Управление Счётом 💼",
+ "vip_btn": "VIP Премиум Сигналы 👑",
+ "acc_welcome": "Welcome Bro ✨\nКакой у тебя Equity Bro? 💰",
+ "broker_q": "Okay Bro 👍\nТвой Equity: {v}\nДеление прибыли 50 / 50 🤝\n\nКаким Брокером пользуешься Bro? 📊",
+ "details_q": "Okay Bro 👍\nСпасибо за доверие ❤️\nТвой Брокер: {v}\n\nПришли мне данные счёта 📩\nЛогин / Пароль / Имя Сервера",
+ "waiting": "Okay Bro, Я жду тебя... ⏳",
+ "reminder": "Bro, Ты выбрал Управление Счётом 💼\nПочему ты молчишь? 🤔\nДавай работать с нашей командой, зарабатывай хорошую прибыль с рынка, зарабатывай деньги на наших сигналах 📈💰",
+ "trust": "Bro, Поверь мне 🤝 Я и моя команда делаем профессиональную работу и получаем хорошую прибыль 💰\nЗайди в наш канал и проверь наши сигналы и результаты 📈",
+ "acc_done": "Спасибо за доверие мне и моей команде ❤️\nТеперь можешь поговорить с моим Owner.\nOwner: @JordanFx_551",
+ "owner_btn": "Связаться с Owner 📞",
+ "vip_welcome": "Добро пожаловать в VIP 👑✨\nЯ и моя команда даём каждый день 3-5 сигналов 💰\nЗолото 🥇, BTC ₿, EUR 💶, GBP 💷 24 часа.\n1 Месяц - $50\n6 Месяцев - $110\n1 Год - $170\nНавсегда - $230",
+ "vip_pay": "Okay Bro 👍\nТвой План: {v}\nСпасибо ❤️\nТеперь поговори с моей командой и Owner. Отправь скриншот моему Owner 📸",
+ "vip_done": "Спасибо за доверие ❤️\nТеперь свяжись с моим Owner. Отправь скриншот моему Owner 📸\nOwner: @JordanFx_551",
+ "general": "Напиши /start, чтобы начать заново."
+},
+"tr": {
+ "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
+ "choose_service": "Beni seçtiğin için teşekkürler Bro 🙏\nHangi hizmeti istiyorsun?",
+ "acc_btn": "Hesap Yönetimi 💼",
+ "vip_btn": "VIP Premium Sinyaller 👑",
+ "acc_welcome": "Welcome Bro ✨\nHesap Equity'in ne kadar Bro? 💰",
+ "broker_q": "Okay Bro 👍\nEquity'in: {v}\nKâr paylaşımı 50 / 50 🤝\n\nHangi Broker kullanıyorsun Bro? 📊",
+ "details_q": "Okay Bro 👍\nGüvendiğin için teşekkürler ❤️\nBroker'ın: {v}\n\nHesap bilgilerini gönder 📩\nLogin / Şifre / Sunucu Adı",
+ "waiting": "Okay Bro, Seni bekliyorum... ⏳",
+ "reminder": "Bro, Hesap Yönetimi seçtin 💼\nNeden sessizsin? 🤔\nGel ekibimizle çalış, piyasadan güzel kâr kazan, sinyallerimizle para kazan 📈💰",
+ "trust": "Bro, Bana inan 🤝 Ben ve ekibim profesyonel çalışıyoruz ve güzel kâr kazanıyoruz 💰\nKanalımıza katıl ve sinyallerimizi ve performansımızı kontrol et 📈",
+ "acc_done": "Bana ve ekibime güvendiğin için teşekkürler ❤️\nŞimdi Owner'ımla konuşabilirsin.\nOwner: @JordanFx_551",
+ "owner_btn": "Owner ile İletişim 📞",
+ "vip_welcome": "VIP'e Hoş Geldin 👑✨\nBen ve ekibim her gün 3-5 sinyal veriyoruz 💰\nAltın 🥇, BTC ₿, EUR 💶, GBP 💷 24 saat.\n1 Ay - $50\n6 Ay - $110\n1 Yıl - $170\nÖmür Boyu - $230",
+ "vip_pay": "Okay Bro 👍\nPlanın: {v}\nTeşekkürler ❤️\nŞimdi ekibimle ve Owner'ımla konuş. Ekran görüntüsünü Owner'ıma gönder 📸",
+ "vip_done": "Güvendiğin için teşekkürler ❤️\nŞimdi Owner'ımla iletişime geç. Ekran görüntüsünü Owner'ıma gönder 📸\nOwner: @JordanFx_551",
+ "general": "Yeniden başlamak için /start yaz."
+},
+"hu": {
+ "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
+ "choose_service": "Köszönöm, hogy engem választottál Bro 🙏\nMelyik szolgáltatást akarod?",
+ "acc_btn": "Számlakezelés 💼",
+ "vip_btn": "VIP Prémium Jelek 👑",
+ "acc_welcome": "Welcome Bro ✨\nMennyi a számlád Equity-je Bro? 💰",
+ "broker_q": "Okay Bro 👍\nEquity-d: {v}\nProfit megosztás 50 / 50 🤝\n\nMelyik Brokert használsz Bro? 📊",
+ "details_q": "Okay Bro 👍\nKöszönöm, hogy bízol bennem ❤️\nBrokered: {v}\n\nKüldd el a számla adataidat 📩\nLogin / Jelszó / Szerver Név",
+ "waiting": "Okay Bro, Várlak... ⏳",
+ "reminder": "Bro, Számlakezelést választottál 💼\nMiért hallgatsz? 🤔\nGyere dolgozz a csapatunkkal, keress jó profitot a piacról, keress pénzt a jeleinkkel 📈💰",
+ "trust": "Bro, Higgy nekem 🤝 Én és a csapatom profi munkát végzünk és jó profitot keresünk 💰\nCsatlakozz a csatornánkhoz és nézd meg a jeleinket és a teljesítményünket 📈",
+ "acc_done": "Köszönöm, hogy bízol bennem és a csapatomban ❤️\nMost beszélhetsz az Owner-emmel.\nOwner: @JordanFx_551",
+ "owner_btn": "Kapcsolat Owner 📞",
+ "vip_welcome": "Üdv a VIP-ben 👑✨\nÉn és a csapatom naponta 3-5 jelet adunk 💰\nArany 🥇, BTC ₿, EUR 💶, GBP 💷 24 óra.\n1 Hónap - $50\n6 Hónap - $110\n1 Év - $170\nÖrökre - $230",
+ "vip_pay": "Okay Bro 👍\nTerved: {v}\nKöszönöm ❤️\nMost beszélj a csapatommal és az Owner-emmel. Küldd a screenshotot az Owner-emnek 📸",
+ "vip_done": "Köszönöm a bizalmat ❤️\nMost vedd fel a kapcsolatot az Owner-emmel. Küldd a screenshotot az Owner-emnek 📸\nOwner: @JordanFx_551",
+ "general": "Újrakezdéshez írd be: /start"
+},
 "hi": {
  "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
  "choose_service": "Mujhe Chunne Ke Liye Dhanyawad Bro 🙏\nKaun Si Service Chahiye?",
@@ -91,159 +234,4 @@ T = {
  "vip_done": "Bharosa Karne Ke Liye Dhanyawad ❤️\nAb Owner Se Contact Kijiye. Screenshot Owner Ko Bhejiye 📸\nOwner: @JordanFx_551",
  "general": "Dobara shuru karne ke liye /start likhiye."
 },
-"bn": {
- "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
- "choose_service": "আমাকে বেছে নেওয়ার জন্য ধন্যবাদ Bro 🙏\nকোন সার্ভিস চান?",
- "acc_btn": "Account Management 💼",
- "vip_btn": "VIP Premium Signals 👑",
- "acc_welcome": "Welcome Bro ✨\nআপনার Account Equity কত Bro? 💰",
- "broker_q": "Okay Bro 👍\nআপনার Equity: {v}\nProfit Share 50 / 50 হবে 🤝\n\nআপনি কোন Broker ব্যবহার করেন Bro? 📊",
- "details_q": "Okay Bro 👍\nবিশ্বাস করার জন্য ধন্যবাদ ❤️\nআপনার Broker: {v}\n\nআপনার Account Details পাঠান 📩",
- "waiting": "Okay Bro, আমি আপনার জন্য অপেক্ষা করছি... ⏳",
- "reminder": "Bro, আপনি Account Management Select করেছিলেন 💼\nআপনি কেন চুপ হয়ে গেলেন? 🤔\nআসুন আমাদের টিমের সাথে কাজ করুন, Market থেকে ভালো লাভ করুন, আমাদের Signals-এ টাকা কামান 📈💰",
- "trust": "Bro, বিশ্বাস রাখুন 🤝 আমি এবং আমার টিম পেশাদার কাজ করি এবং ভালো লাভ করি 💰\nআমাদের চ্যানেলে যোগ দিন এবং আমাদের Signals ও Performance দেখুন 📈",
- "acc_done": "আমাকে এবং আমার টিমকে বিশ্বাস করার জন্য ধন্যবাদ ❤️\nএখন আপনি আমার Owner এর সাথে কথা বলতে পারেন।\nOwner: @JordanFx_551",
- "owner_btn": "Contact Owner 📞",
- "vip_welcome": "VIP-তে স্বাগতম 👑✨\nআমি এবং আমার টিম প্রতিদিন 3 থেকে 5টি Signal দিই 💰\nGold 🥇, BTC ₿, EUR 💶, GBP 💷 24 ঘন্টা।\n1 মাস - $50\n6 মাস - $110\n1 বছর - $170\nLifetime - $230",
- "vip_pay": "Okay Bro 👍\nআপনার Plan: {v}\nধন্যবাদ ❤️\nএখন আপনি আমার টিম এবং Owner এর সাথে কথা বলতে পারেন। Screenshot Owner কে পাঠান 📸",
- "vip_done": "বিশ্বাস করার জন্য ধন্যবাদ ❤️\nএখন Owner এর সাথে যোগাযোগ করুন। Screenshot Owner কে পাঠান 📸\nOwner: @JordanFx_551",
- "general": "আবার শুরু করতে /start লিখুন।"
-}
-}
-for _k in ["es", "vi", "id", "fr", "ja", "ru", "tr", "hu"]:
-    T[_k] = T["en"]
-
-MSG_630 = "☀️ Good Morning All My Friends ☀️ 🌅🙏\n\nAre You Ready? 💪🔥\nNew Signal Coming Soon... Stay Ready 🚀📈\n\nGreen Pips Trading View ✨"
-MSG_12 = "💼 Account Management Service Available ✅💰📈\n\nIf Any Bro's Account Is Running In Loss, Contact Our Team. We Will Recover Your Loss. 🤝💪\n\nMinimum Deposit:\n💵 $300 | $500 | $1000 | $2000 | $3000 | $5000 | $10000 | $50000\n\nProfit Share 50 / 50 🤝\nContact Owner: @JordanFx_551 📞"
-MSG_2PM = "⚠️ Attention Traders ⚠️🚨\n\nSome Big News Is Coming. Be Careful. 👀📉📈\n\nIf Your Account Is Stuck Or You Want To Manage Your Account, Contact Us. 🤝\n\n🍀 7 Lucky Clients Write HELP In Message. 🍀🎁 Our Team Will Help You. 🙏\n\nContact Owner: @JordanFx_551 📞"
-MSG_6PM = "📈 Market Is Running Very Well Today 📈🔥💰\n\nIf Any Bro's Account Is Stuck, Contact Us Quickly. We Will Help You. 🤝\n\nGreen Pips Trading View ✨\nOwner: @JordanFx_551"
-MSG_11PM = "🌙 Good Night My All Dear Friends 🌙😴💤\n\nTake Rest. ❤️ Tomorrow We Will Trade Again With Full Energy. 💪📈\n\nSweet Dreams 😴✨\nGreen Pips Trading View"
-MSG_SAT = "🎉 Happy Weekend To My All Friends 🎉🥳\n\nHope You All Are Fine. ❤️🙏\nWe Will Enjoy Market On Coming Monday. 📈💰\n\nStay With Us. ✨\nGreen Pips Trading View"
-MSG_SUN_3PM = "☀️ Happy Sunday To My All Friends ☀️🎉\n\nToday Night Market Will Be Open. 📈🔥\n\nMinimum Deposit:\n💵 $300 | $500 | $1000 | $2000 | $3000\n\nGet Ready For New Week. 💪🚀\nContact Owner: @JordanFx_551 📞"
-
-async def send_channel(app_bot, text):
-    try:
-        await app_bot.bot.send_message(chat_id=CHANNEL_ID, text=text)
-    except Exception as e:
-        print(f"Channel send failed: {e}")
-
-def txt(lang, key):
-    return T.get(lang, T["en"]).get(key, T["en"].get(key, ""))
-
-def lang_keyboard():
-    lang_list = list(LANGS.items())
-    kb = []
-    for i in range(0, len(lang_list), 2):
-        row = [InlineKeyboardButton(lang_list[i][1], callback_data=f"lang_{lang_list[i][0]}")]
-        if i + 1 < len(lang_list):
-            row.append(InlineKeyboardButton(lang_list[i+1][1], callback_data=f"lang_{lang_list[i+1][0]}"))
-        kb.append(row)
-    return InlineKeyboardMarkup(kb)
-
-async def send_reminder_after_1h(bot, chat_id, lang):
-    await asyncio.sleep(3600)
-    try:
-        await bot.send_message(chat_id=chat_id, text=txt(lang, "reminder"))
-    except Exception as e:
-        print(f"Reminder failed: {e}")
-
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    context.user_data.clear()
-    context.user_data["step"] = "wait_lang"
-    await update.message.reply_text(txt("en", "welcome_lang"), reply_markup=lang_keyboard())
-
-async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    q = update.callback_query
-    await q.answer()
-    data = q.data
-    lang = context.user_data.get("lang", "en")
-    if data.startswith("lang_"):
-        lang = data.split("_")[1]
-        if lang not in T: lang = "en"
-        context.user_data["lang"] = lang
-        kb = [
-            [InlineKeyboardButton(txt(lang, "acc_btn"), callback_data="svc_acc")],
-            [InlineKeyboardButton(txt(lang, "vip_btn"), callback_data="svc_vip")]
-        ]
-        await q.message.reply_text(txt(lang, "choose_service"), reply_markup=InlineKeyboardMarkup(kb))
-    elif data == "svc_acc":
-        context.user_data["step"] = "equity"
-        await q.message.reply_text(txt(lang, "acc_welcome"))
-    elif data == "svc_vip":
-        context.user_data["step"] = "vip"
-        await q.message.reply_text(txt(lang, "vip_welcome"))
-
-async def on_msg(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    lang = context.user_data.get("lang", "en")
-    step = context.user_data.get("step")
-    text = (update.message.text or "").strip()
-    if not step:
-        return
-    if step == "equity":
-        context.user_data["equity"] = text
-        context.user_data["step"] = "broker_wait"
-        await update.message.reply_text(txt(lang, "broker_q").format(v=text))
-        return
-    if step == "broker_wait":
-        context.user_data["broker"] = text
-        context.user_data["step"] = "details"
-        await update.message.reply_text(txt(lang, "details_q").format(v=text))
-        chat_id = update.message.chat_id
-        user_lang = lang
-        asyncio.create_task(send_reminder_after_1h(context.bot, chat_id, user_lang))
-        return
-    if step == "details":
-        context.user_data["step"] = "wait_trust"
-        await update.message.reply_text(txt(lang, "waiting"))
-        return
-    if step == "wait_trust":
-        context.user_data["step"] = "trust_yes"
-        await update.message.reply_text(txt(lang, "trust"))
-        return
-    if step == "trust_yes":
-        kb = [[InlineKeyboardButton(txt(lang, "owner_btn"), url="https://t.me/JordanFx_551")]]
-        await update.message.reply_text(txt(lang, "acc_done"), reply_markup=InlineKeyboardMarkup(kb))
-        try:
-            await context.bot.send_message(OWNER_ID, f"New Account Management Client - TRUSTED\nUser: @{update.message.from_user.username}\nEquity: {context.user_data.get('equity')}\nBroker: {context.user_data.get('broker')}\nLang: {lang}")
-        except Exception: pass
-        context.user_data["step"] = "done"
-        return
-    if step == "vip":
-        context.user_data["plan"] = text
-        context.user_data["step"] = "vip_done"
-        await update.message.reply_text(txt(lang, "vip_pay").format(v=text))
-        return
-    if step == "vip_done":
-        kb = [[InlineKeyboardButton(txt(lang, "owner_btn"), url="https://t.me/JordanFx_551")]]
-        await update.message.reply_text(txt(lang, "vip_done"), reply_markup=InlineKeyboardMarkup(kb))
-        try:
-            await context.bot.send_message(OWNER_ID, f"New VIP Client\nUser: @{update.message.from_user.username}\nPlan: {context.user_data.get('plan')}\nLang: {lang}")
-        except Exception: pass
-        context.user_data["step"] = "done"
-        return
-    return
-
-async def post_init(app_bot):
-    tz = pytz.timezone("Asia/Karachi")
-    scheduler = AsyncIOScheduler(timezone=tz)
-    scheduler.add_job(lambda: asyncio.create_task(send_channel(app_bot, MSG_630)), 'cron', hour=6, minute=30, day_of_week='mon,tue,wed,thu,fri')
-    scheduler.add_job(lambda: asyncio.create_task(send_channel(app_bot, MSG_12)), 'cron', hour=12, minute=0, day_of_week='mon,tue,wed,thu,fri')
-    scheduler.add_job(lambda: asyncio.create_task(send_channel(app_bot, MSG_2PM)), 'cron', hour=14, minute=0, day_of_week='mon,tue,wed,thu,fri')
-    scheduler.add_job(lambda: asyncio.create_task(send_channel(app_bot, MSG_6PM)), 'cron', hour=18, minute=0, day_of_week='mon,tue,wed,thu,fri')
-    scheduler.add_job(lambda: asyncio.create_task(send_channel(app_bot, MSG_11PM)), 'cron', hour=23, minute=0, day_of_week='mon,tue,wed,thu,fri')
-    scheduler.add_job(lambda: asyncio.create_task(send_channel(app_bot, MSG_SAT)), 'cron', hour=10, minute=0, day_of_week='sat')
-    scheduler.add_job(lambda: asyncio.create_task(send_channel(app_bot, MSG_SUN_3PM)), 'cron', hour=15, minute=0, day_of_week='sun')
-    scheduler.start()
-
-def main():
-    import threading
-    port = int(os.environ.get("PORT", 10000))
-    threading.Thread(target=lambda: app.run(host="0.0.0.0", port=port), daemon=True).start()
-    app_bot = Application.builder().token(BOT_TOKEN).post_init(post_init).build()
-    app_bot.add_handler(CommandHandler("start", start))
-    app_bot.add_handler(CallbackQueryHandler(on_button))
-    app_bot.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_msg))
-    app_bot.run_polling()
-
-if __name__ == "__main__":
-    main()
+"bn
