@@ -23,10 +23,12 @@ LANGS = {
     "tr": "Turkish", "hu": "Hungarian"
 }
 
+def txt(lang, key):
+    return T.get(lang, T["en"]).get(key, T["en"].get(key, ""))
+
 T = {
 "en": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -43,13 +45,12 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment.\nAfter Payment, Send Screenshot Here.\n\nI Will Tell My Team To Add You In VIP.",
  "vip_wait": "Okay\nI Am Waiting For You...\nPlease Send Payment Screenshot To My Owner.",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.\n\nThis Platform Is Done With Trust, And Victory Comes Only With Trust.\n\nMy Owner Will Discuss With You Further.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
  "vip_done": "Thank You So Much For Trusting Me And My Team.\n\nYour Screenshot / Details Have Been Sent To My Owner.\nMy Owner Will Discuss With You Further.",
  "general": "Message Sent To Owner\nPlease Type /start To Start Again."
 },
 "ar": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -65,13 +66,12 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
  "vip_wait": "Okay\nI Am Waiting For You...",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
  "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
  "general": "Message Sent To Owner"
 },
 "fa": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -87,13 +87,12 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
  "vip_wait": "Okay\nI Am Waiting For You...",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
  "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
  "general": "Message Sent To Owner"
 },
 "es": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -109,13 +108,12 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
  "vip_wait": "Okay\nI Am Waiting For You...",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
  "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
  "general": "Message Sent To Owner"
 },
 "vi": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -131,13 +129,12 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
  "vip_wait": "Okay\nI Am Waiting For You...",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
  "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
  "general": "Message Sent To Owner"
 },
 "id": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -153,13 +150,12 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
  "vip_wait": "Okay\nI Am Waiting For You...",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
  "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
  "general": "Message Sent To Owner"
 },
 "bn": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -175,13 +171,12 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
  "vip_wait": "Okay\nI Am Waiting For You...",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
  "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
  "general": "Message Sent To Owner"
 },
 "fr": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -197,13 +192,12 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
  "vip_wait": "Okay\nI Am Waiting For You...",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
  "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
  "general": "Message Sent To Owner"
 },
 "ja": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -219,13 +213,12 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
  "vip_wait": "Okay\nI Am Waiting For You...",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
  "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
  "general": "Message Sent To Owner"
 },
 "ru": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -241,13 +234,12 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
  "vip_wait": "Okay\nI Am Waiting For You...",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
  "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
  "general": "Message Sent To Owner"
 },
 "tr": {
  "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
- "okay_btn": "Okay",
  "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
  "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
  "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
@@ -263,4 +255,9 @@ T = {
  "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
  "vip_wait": "Okay\nI Am Waiting For You...",
  "trust_vip": "Thank You So Much For Trusting Me And My Team.",
- "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send
+ "okay_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
+ "general": "Message Sent To Owner"
+},
+"hu": {
+ "welco
