@@ -4,96 +4,263 @@ from flask import Flask
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes, MessageHandler, filters
 
-# ========= APKI CHEEZEIN LAGI HUI HAIN =========
 BOT_TOKEN = "9095559212:AAGYeN4xzzhlteOCcliUYFcfCaEHfv8_LI0"
-
 OWNER_ID = 8635272928
 OWNER_USERNAME = "@JordanFx_551"
-
 CHANNEL_ID = -1004456873702
-CHANNEL_LINK = "https://t.me/c/4456873702/1005"
-# ==============================================
 
 app = Flask(__name__)
-
 @app.route('/')
 def home():
     return "Bot is Running!"
 
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user = update.effective_user
-    try:
-        msg_owner = f"NEW USER AYA HAI\nName: {user.first_name}\nUsername: @{user.username}\nID: {user.id}"
-        await context.bot.send_message(chat_id=OWNER_ID, text=msg_owner)
-    except:
-        pass
-    keyboard = [
-        [InlineKeyboardButton("Account Management", callback_data="acc")],
-        [InlineKeyboardButton("VIP Signals", callback_data="vip")],
-        [InlineKeyboardButton("Contact Owner", callback_data="contact")],
-    ]
-    await update.message.reply_text(
-        "Welcome to JordanFx ✅\n\nProfessional Account Management & VIP Signals\n\nNeeche se select karein:",
-        reply_markup=InlineKeyboardMarkup(keyboard)
-    )
+LANGS = {
+    "en": "English", "ar": "Arabic",
+    "fa": "Persian", "es": "Spanish",
+    "vi": "Vietnamese", "id": "Indonesian",
+    "bn": "Bengali", "fr": "French",
+    "ja": "Japanese", "ru": "Russian",
+    "tr": "Turkish", "hu": "Hungarian"
+}
 
-async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    query = update.callback_query
-    await query.answer()
-    if query.data == "acc":
-        await query.edit_message_text("Account Management\nMinimum: $500\nProfit Share: 50/50\nContact Owner: " + OWNER_USERNAME)
-    elif query.data == "vip":
-        await query.edit_message_text("VIP Signals\nMonthly: $50\nLifetime: $150\nContact Owner: " + OWNER_USERNAME)
-    elif query.data == "contact":
-        await query.edit_message_text("Owner se rabta karein: " + OWNER_USERNAME)
-
-async def forward_to_owner(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user = update.effective_user
-    try:
-        await context.bot.send_message(chat_id=OWNER_ID, text=f"Message from @{user.username} ({user.id}):\n{update.message.text}")
-    except:
-        pass
-    await update.message.reply_text("Message Owner ko bhej diya gaya hai ✅")
-
-async def morning_msg(context: ContextTypes.DEFAULT_TYPE):
-    try:
-        await context.bot.send_message(chat_id=CHANNEL_ID, text="Good Morning Traders! Ready raho, signals aane wale hain.\nJoin VIP: " + OWNER_USERNAME)
-    except:
-        pass
-
-async def noon_msg(context: ContextTypes.DEFAULT_TYPE):
-    try:
-        await context.bot.send_message(chat_id=CHANNEL_ID, text="Account Management Available Hai, Profit Share 50/50\nContact: " + OWNER_USERNAME)
-    except:
-        pass
-
-async def evening_msg(context: ContextTypes.DEFAULT_TYPE):
-    try:
-        await context.bot.send_message(chat_id=CHANNEL_ID, text="Big Movement Aane Wala Hai! VIP me join karo.\nContact: " + OWNER_USERNAME)
-    except:
-        pass
-
-async def night_msg(context: ContextTypes.DEFAULT_TYPE):
-    try:
-        await context.bot.send_message(chat_id=CHANNEL_ID, text="Hello Members, Mujhe 7 Lucky Clients Chahiye, Loss Recover Karo.\nContact: " + OWNER_USERNAME)
-    except:
-        pass
-
-async def post_init(app):
-    app.job_queue.run_daily(morning_msg, time=datetime.time(hour=2, minute=0))
-    app.job_queue.run_daily(noon_msg, time=datetime.time(hour=7, minute=0))
-    app.job_queue.run_daily(evening_msg, time=datetime.time(hour=12, minute=0))
-    app.job_queue.run_daily(night_msg, time=datetime.time(hour=17, minute=0))
-
-def main():
-    application = Application.builder().token(BOT_TOKEN).post_init(post_init).build()
-    application.add_handler(CommandHandler("start", start))
-    application.add_handler(CallbackQueryHandler(buttons))
-    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, forward_to_owner))
-    print("Bot Started...")
-    application.run_polling()
-
-if __name__ == "__main__":
-    import threading
-    threading.Thread(target=lambda: app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))).start()
-    main()
+T = {
+"en": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50\n\nDo You Agree?",
+ "broker_q": "Okay\n\nWhich Broker Are You Using?\nPlease Type Your Broker Name.\nExample: Exness, JustMarkets, FBS, XM...",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...\nPlease Send Your Details. I Will Forward To My Owner.",
+ "trust": "This Platform And This Service Is Done With Trust, And Victory Comes Only With Trust.\n\nWe Have Many Happy Clients. Your Account Is Safe With Us.",
+ "trust_btn": "I Trust You, I Will Send Details",
+ "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\n\nYour Details Have Been Sent To My Owner.\nMy Owner Will Discuss With You Further.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\nIf You Are Interested, First You Have To Make Payment:\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230\n\nPlease Select Your Plan:",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment.\nAfter Payment, Send Screenshot Here.\n\nI Will Tell My Team To Add You In VIP.",
+ "vip_wait": "Okay\nI Am Waiting For You...\nPlease Send Payment Screenshot To My Owner.",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.\n\nThis Platform Is Done With Trust, And Victory Comes Only With Trust.\n\nMy Owner Will Discuss With You Further.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\n\nYour Screenshot / Details Have Been Sent To My Owner.\nMy Owner Will Discuss With You Further.",
+ "general": "Message Sent To Owner\nPlease Type /start To Start Again."
+},
+"ar": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50",
+ "broker_q": "Okay\n\nWhich Broker Are You Using? Please Type Broker Name.",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...",
+ "trust": "This Platform Is Done With Trust, And Victory Comes Only With Trust.",
+ "trust_btn": "I Trust You", "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\nYour Details Have Been Sent To My Owner.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
+ "vip_wait": "Okay\nI Am Waiting For You...",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
+ "general": "Message Sent To Owner"
+},
+"fa": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50",
+ "broker_q": "Okay\n\nWhich Broker Are You Using? Please Type Broker Name.",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...",
+ "trust": "This Platform Is Done With Trust, And Victory Comes Only With Trust.",
+ "trust_btn": "I Trust You", "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\nYour Details Have Been Sent To My Owner.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
+ "vip_wait": "Okay\nI Am Waiting For You...",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
+ "general": "Message Sent To Owner"
+},
+"es": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50",
+ "broker_q": "Okay\n\nWhich Broker Are You Using? Please Type Broker Name.",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...",
+ "trust": "This Platform Is Done With Trust, And Victory Comes Only With Trust.",
+ "trust_btn": "I Trust You", "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\nYour Details Have Been Sent To My Owner.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
+ "vip_wait": "Okay\nI Am Waiting For You...",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
+ "general": "Message Sent To Owner"
+},
+"vi": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50",
+ "broker_q": "Okay\n\nWhich Broker Are You Using? Please Type Broker Name.",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...",
+ "trust": "This Platform Is Done With Trust, And Victory Comes Only With Trust.",
+ "trust_btn": "I Trust You", "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\nYour Details Have Been Sent To My Owner.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
+ "vip_wait": "Okay\nI Am Waiting For You...",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
+ "general": "Message Sent To Owner"
+},
+"id": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50",
+ "broker_q": "Okay\n\nWhich Broker Are You Using? Please Type Broker Name.",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...",
+ "trust": "This Platform Is Done With Trust, And Victory Comes Only With Trust.",
+ "trust_btn": "I Trust You", "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\nYour Details Have Been Sent To My Owner.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
+ "vip_wait": "Okay\nI Am Waiting For You...",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
+ "general": "Message Sent To Owner"
+},
+"bn": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50",
+ "broker_q": "Okay\n\nWhich Broker Are You Using? Please Type Broker Name.",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...",
+ "trust": "This Platform Is Done With Trust, And Victory Comes Only With Trust.",
+ "trust_btn": "I Trust You", "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\nYour Details Have Been Sent To My Owner.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
+ "vip_wait": "Okay\nI Am Waiting For You...",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
+ "general": "Message Sent To Owner"
+},
+"fr": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50",
+ "broker_q": "Okay\n\nWhich Broker Are You Using? Please Type Broker Name.",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...",
+ "trust": "This Platform Is Done With Trust, And Victory Comes Only With Trust.",
+ "trust_btn": "I Trust You", "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\nYour Details Have Been Sent To My Owner.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
+ "vip_wait": "Okay\nI Am Waiting For You...",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
+ "general": "Message Sent To Owner"
+},
+"ja": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50",
+ "broker_q": "Okay\n\nWhich Broker Are You Using? Please Type Broker Name.",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...",
+ "trust": "This Platform Is Done With Trust, And Victory Comes Only With Trust.",
+ "trust_btn": "I Trust You", "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\nYour Details Have Been Sent To My Owner.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
+ "vip_wait": "Okay\nI Am Waiting For You...",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
+ "general": "Message Sent To Owner"
+},
+"ru": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50",
+ "broker_q": "Okay\n\nWhich Broker Are You Using? Please Type Broker Name.",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...",
+ "trust": "This Platform Is Done With Trust, And Victory Comes Only With Trust.",
+ "trust_btn": "I Trust You", "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\nYour Details Have Been Sent To My Owner.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
+ "vip_wait": "Okay\nI Am Waiting For You...",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send Payment",
+ "vip_done": "Thank You So Much For Trusting Me And My Team.\nScreenshot Sent To My Owner.",
+ "general": "Message Sent To Owner"
+},
+"tr": {
+ "welcome_first": "Welcome To Green Pips Trading View\n\nHow Can I Help You?",
+ "okay_btn": "Okay",
+ "select_lang": "Please Select Your Language\n\nSelect Your Language As Per Your Choice, I Can Talk To You In Your Language.",
+ "choose_service": "Okay\n\nWhich Service Do You Want?\n1. Account Management Service\n2. VIP Premium Signals",
+ "acc_btn": "Account Management", "vip_btn": "VIP Premium Signals",
+ "acc_welcome": "Most Welcome\n\nHow Much Is Your Account Equity?",
+ "profit": "Okay\nYour Equity: {v}\n\nProfit Share Will Be 50 / 50",
+ "broker_q": "Okay\n\nWhich Broker Are You Using? Please Type Broker Name.",
+ "details_q": "Okay\nBroker: {v}\n\nNow Please Send Your Details:\n- MT4 / MT5 Login\n- Password\n- Server",
+ "waiting": "Okay\nI Am Waiting For You...",
+ "trust": "This Platform Is Done With Trust, And Victory Comes Only With Trust.",
+ "trust_btn": "I Trust You", "wait_btn": "Okay, Wait", "trust_q_btn": "How Can I Trust You?",
+ "acc_done": "Thank You So Much For Trusting Me And My Team.\nYour Details Have Been Sent To My Owner.",
+ "vip_welcome": "Most Welcome\n\nVIP Premium Signals By Me And My Team:\nDaily 3 To 5 Signals Provided\nLike Gold, BTC, EUR/USD, GBP/USD, EUR/GBP, USD/JPY\nHigh Accuracy, With TP / SL\n\n1 Month - $50\n6 Months - $110\n1 Year - $160\nLifetime - $230",
+ "vip_pay": "Okay\nYour Plan: {v}\n\nPlease Send Your Payment. Send Screenshot Here.",
+ "vip_wait": "Okay\nI Am Waiting For You...",
+ "trust_vip": "Thank You So Much For Trusting Me And My Team.",
+ "okay2_btn": "Okay", "pay_btn": "Okay, I Will Send
