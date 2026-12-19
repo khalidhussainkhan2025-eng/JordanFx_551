@@ -6,9 +6,9 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes, MessageHandler, filters
 
 # ٹوکن یہاں نہیں لکھنا، یہ Render سے آئے گا
-BOT_TOKEN = os.environ.get"9095559212:AAFjpLT7rU5Cw6Yd6AJp21jqH7VHJBaob_w"
+BOT_TOKEN = os.environ.get "9095559212:AAFjpLT7rU5Cw6Yd6AJp21jqH7VHJBaob_w"
 OWNER_ID = 8635272928
-OWNER_USERNAME = "rounder.com"
+OWNER_USERNAME = "@JordanFx_551"
 CHANNEL_ID = -1004456873702
 
 app = Flask(__name__)
