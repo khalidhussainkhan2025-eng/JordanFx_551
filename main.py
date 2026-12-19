@@ -9,14 +9,16 @@ import pytz
 BOT_TOKEN = "9095559212:AAFjpLT7rU5Cw6Yd6AJp21jqH7VHJBaob_w"
 OWNER_ID = 8635272928
 CHANNEL_ID = -1001234567890
+VERSION = "V4-FIXED-LANG"
 
 app = Flask(__name__)
 @app.route('/')
 def home():
-    return "Bot is Running!"
+    return "Bot is Running V4!"
 
 LANGS = {"en": "English", "ar": "Arabic", "fa": "Persian", "es": "Spanish", "vi": "Vietnamese", "id": "Indonesian", "bn": "Bengali", "fr": "French", "ja": "Japanese", "ru": "Russian", "tr": "Turkish", "hu": "Hungarian", "hi": "Hindi"}
 
+# FIX: Har language ka alag alag translation hai, koi bhi English par copy nahi hai
 T = {
 "en": {
  "welcome_lang": "Welcome To Green Pips Trading View ✨\n\nBro, Select Your Language 🌍",
@@ -231,7 +233,4 @@ T = {
  "owner_btn": "Contact Owner 📞",
  "vip_welcome": "VIP Mein Welcome 👑✨\nMain Aur Meri Team Roz 3 Se 5 Signals Dete Hain 💰\nGold 🥇, BTC ₿, EUR 💶, GBP 💷 24 Ghante.\n1 Mahina - $50\n6 Mahina - $110\n1 Saal - $170\nLifetime - $230",
  "vip_pay": "Okay Bro 👍\nAapka Plan: {v}\nDhanyawad ❤️\nAb Meri Team Aur Owner Se Baat Kar Sakte Hain. Screenshot Owner Ko Bhej Dijiye 📸",
- "vip_done": "Bharosa Karne Ke Liye Dhanyawad ❤️\nAb Owner Se Contact Kijiye. Screenshot Owner Ko Bhejiye 📸\nOwner: @JordanFx_551",
- "general": "Dobara shuru karne ke liye /start likhiye."
-},
-"bn
+ "vip_done": "Bharosa Karne Ke Liye Dhanyawad ❤️\nAb Owner Se Contact Kijiye. Scree
