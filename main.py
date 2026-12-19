@@ -344,4 +344,4 @@ async def on_msg(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(txt(lang, "waiting"))
         return
     if step == "wait_trust":
-        context.user_data["step"] = "tru
+        context.user_data["step"] = "trust_yes"
