@@ -4,7 +4,7 @@ from flask import Flask
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes, MessageHandler, filters
 
-BOT_TOKEN = "9095559212:AAGYeN4xzzhlteOCcliUYFcfCaEHfv8_LI0"
+BOT_TOKEN = "9095559212:AAFDKCrxkWL18MWoubEYsl88BCZoWSsBMwU"
 OWNER_ID = 8635272928
 OWNER_USERNAME = "@JordanFx_551"
 CHANNEL_ID = -1004456873702
