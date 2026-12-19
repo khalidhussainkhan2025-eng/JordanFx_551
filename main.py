@@ -3,7 +3,12 @@ from flask import Flask
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes, MessageHandler, filters
 
-BOT_TOKEN = os.environ.get("9095559212:AAFjpLT7rU5Cw6Yd6AJp21jqH7VHJBaob_w")
+# 👇 1. یہ بوٹ کی چابی ہے 👇
+BOT_KEY = "AAFjpLT7rU5Cw6Yd6AJp21jqH7VHJBaob_w"
+
+# 👇 2. یہ بوٹ کا ٹوکن ہے - اس میں بھی وہی چابی لگانی ہے 👇
+BOT_TOKEN = "9095559212"
+
 OWNER_ID = 8635272928
 OWNER_USERNAME = "@JordanFx_551"
 
