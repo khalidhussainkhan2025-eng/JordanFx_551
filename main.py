@@ -6,7 +6,7 @@ from apscheduler.schedulers.asyncio import AsyncIOScheduler
 import pytz
 BOT_TOKEN="9095559212:AAFjpLT7rU5Cw6Yd6AJp21jqH7VHJBaob_w"
 OWNER_ID=8635272928
-CHANNEL_ID=-1001234567890
+CHANNEL_ID=-1004456873702
 VERSION="V21-FINAL-CHANNEL-ON"
 app=Flask(__name__)
 @app.route('/')
