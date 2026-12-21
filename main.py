@@ -93,14 +93,11 @@ def is_trust_yes(t):
     low=t.lower()
     keys=["i trust","trust you","i believe","mujhe yaqeen","mujhe bharosa","biswas kori","percaya","ok i trust","yes i trust","theek hai","thik hai","ok mujhe","yaqeen hai","bharosa hai","اعتماد","وثقت","विश्वास है","भरोसा है","i trust","ok","okay","ok bro"]
     return any(k in low for k in keys)
-    async def on_msg(u,c):
+    async def start(u,c):
     UD=c.user_data
-    lang=UD.get("lang","en")
-    step=UD.get("step")
-    text=(u.message.text or "").strip()
-    if not step:
-        return
-    if step=="equity":
+    UD.clear()
+    UD["step"]="wait_lang"
+    await u.message.reply_text(txt("en","welcome_top")+"\n\n"+VERSION,reply_markup=kb_lang())
         UD["equity"]=text
         UD["step"]="profit_ok"
         await u.message.reply_text(txt(lang,"profit_msg"))
